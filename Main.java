@@ -1,0 +1,9 @@
+import java.awt.*;
+public class Main{
+    public static void main(String[] args){
+        Cube c = new Cube(0,0,3,1,Color.GREEN);
+        Screen s = new Screen();
+        s.addDrawable(c);
+        s.addMoveable(c);
+    }
+}
