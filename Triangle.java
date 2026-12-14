@@ -43,8 +43,14 @@ public class Triangle implements Drawable{
         for(int i = minX; i<= maxX;i++){
             for(int j = minY;j<=maxY;j++){
                 double a = Math.signum((j-ys[1])*(xs[0]-xs[1])+(xs[1]-i)*(ys[0]-ys[1]));
-                if(a == Math.signum((j-ys[2])*(xs[1]-xs[2])+(xs[2]-i)*(ys[1]-ys[2]))){
-                    if(a == Math.signum((j-ys[0])*(xs[2]-xs[0])+(xs[0]-i)*(ys[2]-ys[0]))){
+                double b = Math.signum((j-ys[2])*(xs[1]-xs[2])+(xs[2]-i)*(ys[1]-ys[2]));
+
+                if(a== 0){
+                    a = b;
+                }
+                if(a == b){
+                    double c = Math.signum((j-ys[0])*(xs[2]-xs[0])+(xs[0]-i)*(ys[2]-ys[0]));
+                    if(a == 0 || a == c || c == 0){
                         g.fillRect(i,j,1,1);
                     }
                 }

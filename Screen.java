@@ -30,8 +30,6 @@ public class Screen extends JPanel implements ActionListener{
     }
     public void actionPerformed(ActionEvent e){
         for(Moveable m : moveables){
-            m.moveZ(.1);
-            m.rotateY(.1);
         }
         repaint();
     }
