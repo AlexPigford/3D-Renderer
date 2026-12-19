@@ -6,6 +6,10 @@ public class Point implements Moveable{
         this.z = z;
     }
     
+    public static Point randomPoint(){
+        return new Point(1-Math.random()*2,1-Math.random()*2,Math.random()*5+1);
+    }
+    
     public void moveX(double x){
         this.x += x;
     }

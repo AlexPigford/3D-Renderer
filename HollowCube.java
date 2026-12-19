@@ -1,9 +1,9 @@
 import java.awt.Graphics;
 import java.awt.Color;
 
-public class HollowCube implements Drawable, Moveable{
+public class HollowCube implements  Moveable{
     Point[] points = new Point[8];
-    Edge[] edges = new Edge[12];
+    Triangle[] triangles = new Triangle[12];
     Point center;
     double length;
     Color c;
@@ -20,18 +20,18 @@ public class HollowCube implements Drawable, Moveable{
         points[5] = new Point(x+half,y-half,z+half);
         points[6] = new Point(x-half,y+half,z+half);
         points[7] = new Point(x+half,y+half,z+half);
-        edges[0] = new Edge(points[0],points[1],c);
-        edges[1] = new Edge(points[0],points[2],c);
-        edges[2] = new Edge(points[0],points[4],c);
-        edges[3] = new Edge(points[1],points[3],c);
-        edges[4] = new Edge(points[1],points[5],c);
-        edges[5] = new Edge(points[2],points[3],c);
-        edges[6] = new Edge(points[2],points[6],c);
-        edges[7] = new Edge(points[3],points[7],c);
-        edges[8] = new Edge(points[4],points[5],c);
-        edges[9] = new Edge(points[4],points[6],c);
-        edges[10] = new Edge(points[5],points[7],c);
-        edges[11] = new Edge(points[6],points[7],c);
+        triangles[0] = new Triangle(points[0],points[0],points[1],c);
+        triangles[1] = new Triangle(points[0],points[0],points[2],c);
+        triangles[2] = new Triangle(points[0],points[0],points[4],c);
+        triangles[3] = new Triangle(points[1],points[3],points[3],c);
+        triangles[4] = new Triangle(points[1],points[5],points[5],c);
+        triangles[5] = new Triangle(points[2],points[3],points[3],c);
+        triangles[6] = new Triangle(points[2],points[6],points[6],c);
+        triangles[7] = new Triangle(points[3],points[7],points[7],c);
+        triangles[8] = new Triangle(points[4],points[5],points[5],c);
+        triangles[9] = new Triangle(points[4],points[6],points[6],c);
+        triangles[10] = new Triangle(points[5],points[7],points[7],c);
+        triangles[11] = new Triangle(points[6],points[7],points[7],c);
     }
     
     public void moveX(double x){
@@ -95,9 +95,9 @@ public class HollowCube implements Drawable, Moveable{
         center.rotateZ(angle,p);
     }
     
-    public void draw(Graphics g){
-        for(Edge e : edges){
-            e.draw(g);
+    public void draw(Graphics g,double[][] depth){
+        for(Triangle e : triangles){
+            e.draw(g,depth);
         }
     }
 }

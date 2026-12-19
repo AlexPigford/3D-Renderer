@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public class Edge implements Drawable{
+public class Edge{
     Point p1, p2;
     Color c;
     public Edge(Point p1, Point p2, Color c){

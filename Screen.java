@@ -5,11 +5,18 @@ import java.awt.event.*;
 public class Screen extends JPanel implements ActionListener{
     ArrayList<Drawable> drawables;
     ArrayList<Moveable> moveables;
+    double[][] depth;
     public static final int Height = 800;
     public static final int Width = 800;
     JFrame frame;
     Timer timer;
     public Screen(){
+        depth = new double[Width][Height];
+        for(int i = 0;i<Width;i++){
+            for(int j = 0;j<Height;j++){
+                depth[i][j] = Double.POSITIVE_INFINITY;
+            }
+        }
         drawables = new ArrayList<Drawable>();
         moveables = new ArrayList<Moveable>();
         setBackground(Color.BLACK);
@@ -24,12 +31,20 @@ public class Screen extends JPanel implements ActionListener{
     @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
+        for(int i = 0;i<Width;i++){
+            for(int j = 0;j<Height;j++){
+                depth[i][j] = Double.POSITIVE_INFINITY;
+            }
+        }
         for(Drawable d : drawables){
-            d.draw(g);
+            d.draw(g,depth);
         }
     }
     public void actionPerformed(ActionEvent e){
+        
         for(Moveable m : moveables){
+            m.rotateY(.1);
+            
         }
         repaint();
     }
