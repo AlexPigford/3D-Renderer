@@ -1,5 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics;
+import java.util.ArrayList;
 
 public class Pyramid implements Drawable, Moveable{
     Point center;
@@ -95,6 +96,18 @@ public class Pyramid implements Drawable, Moveable{
     public void draw(Graphics g,double[][] depth){
         for(Triangle t : triangles){
             t.draw(g,depth);
+        }
+    }
+    
+    public void draw(Graphics g,double[][] depth,LightSource l){
+        for(Triangle t : triangles){
+            t.draw(g,depth,l);
+        }
+    }
+    
+    public void draw(Graphics g,double[][] depth,ArrayList<LightSource> ls){
+        for(Triangle t : triangles){
+            t.draw(g,depth,ls);
         }
     }
 }

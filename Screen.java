@@ -10,7 +10,9 @@ public class Screen extends JPanel implements ActionListener{
     public static final int Width = 800;
     JFrame frame;
     Timer timer;
+    ArrayList<LightSource> ls;
     public Screen(){
+        ls = new ArrayList<LightSource>();
         depth = new double[Width][Height];
         for(int i = 0;i<Width;i++){
             for(int j = 0;j<Height;j++){
@@ -37,7 +39,7 @@ public class Screen extends JPanel implements ActionListener{
             }
         }
         for(Drawable d : drawables){
-            d.draw(g,depth);
+            d.draw(g,depth,ls);
         }
     }
     public void actionPerformed(ActionEvent e){

@@ -1,5 +1,6 @@
 import java.awt.Graphics;
 import java.awt.Color;
+import java.util.ArrayList;
 
 public class Cube implements Drawable, Moveable{
     Point[] points = new Point[8];
@@ -102,6 +103,18 @@ public class Cube implements Drawable, Moveable{
     public void draw(Graphics g,double[][] depth){
         for(Triangle t : triangles){
             t.draw(g,depth);
+        }
+    }
+    
+    public void draw(Graphics g,double[][] depth,LightSource l){
+        for(Triangle t : triangles){
+            t.draw(g,depth,l);
+        }
+    }
+    
+    public void draw(Graphics g,double[][] depth,ArrayList<LightSource> ls){
+        for(Triangle t : triangles){
+            t.draw(g,depth,ls);
         }
     }
 }
