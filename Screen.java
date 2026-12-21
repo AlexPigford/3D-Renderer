@@ -13,6 +13,8 @@ public class Screen extends JPanel implements ActionListener{
     ArrayList<LightSource> ls;
     public Screen(){
         ls = new ArrayList<LightSource>();
+        ls.add(new LightSource(0,1,2,2));
+        //ls.add(new LightSource(-1,-1,-1,1));
         depth = new double[Width][Height];
         for(int i = 0;i<Width;i++){
             for(int j = 0;j<Height;j++){
@@ -45,9 +47,13 @@ public class Screen extends JPanel implements ActionListener{
     public void actionPerformed(ActionEvent e){
         
         for(Moveable m : moveables){
-            m.rotateY(.1);
+            m.rotateX(.1);
             
         }
+        if(ls.get(0).brightness < .001){
+            ls.get(0).brightness = 2;
+        }
+        ls.get(0).brightness-=.0125;
         repaint();
     }
     public void addDrawable(Drawable d){
@@ -55,6 +61,9 @@ public class Screen extends JPanel implements ActionListener{
     }
     public void addMoveable(Moveable m){
         moveables.add(m);
+    }
+    public void addLightSource(LightSource l){
+        ls.add(l);
     }
     public static int convertX(double x){
         return (int)(x*400+400);

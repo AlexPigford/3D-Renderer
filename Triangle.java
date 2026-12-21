@@ -123,17 +123,22 @@ public class Triangle implements Drawable{
                 return;
             }
         }
-
-        double ll = -Math.sqrt(l.p.x*l.p.x+l.p.y*l.p.y+l.p.z*l.p.z);
-        double nl = Math.sqrt(nx*nx+ny*ny+nz*nz);
+        double cx = (p1.x+p2.x+p3.x)/3.0;
+        double cy = (p1.y+p2.y+p3.y)/3.0;
+        double cz = (p1.z+p2.z+p3.z)/3.0;
+        double lx = l.p.x-cx;
+        double ly = l.p.y-cy;
+        double lz = l.p.z-cz;
+        double ll = Math.sqrt(lx*lx+ly*ly+lz*lz);
+        double nl = -Math.sqrt(nx*nx+ny*ny+nz*nz);
 
         if(nl == 0 || ll == 0){
 
             return;
         }
-        double lx = l.p.x/ll;
-        double ly = l.p.y/ll;
-        double lz = l.p.z/ll;
+        lx /=ll;
+        ly /=ll;
+        lz /=ll;
         nx/=nl;
         ny/=nl;
         nz/=nl;
@@ -214,28 +219,43 @@ public class Triangle implements Drawable{
             }
         }
         double brightness = 0;
+        double cx = (p1.x+p2.x+p3.x)/3.0;
+        double cy = (p1.y+p2.y+p3.y)/3.0;
+        double cz = (p1.z+p2.z+p3.z)/3.0;
         for(LightSource l : ls){
-            double ll = -Math.sqrt(l.p.x*l.p.x+l.p.y*l.p.y+l.p.z*l.p.z);
-            double nl = Math.sqrt(nx*nx+ny*ny+nz*nz);
 
-            if(nl == 0 || ll == 0){
+            double lx = l.p.x-cx;
+            double ly = l.p.y-cy;
+            double lz = l.p.z-cz;
+            double ll = Math.sqrt(lx*lx+ly*ly+lz*lz);
+            double nl = -Math.sqrt(nx*nx+ny*ny+nz*nz);
+
+            if(nl == 0){
 
                 return;
             }
-            double lx = l.p.x/ll;
-            double ly = l.p.y/ll;
-            double lz = l.p.z/ll;
-            nx/=nl;
-            ny/=nl;
-            nz/=nl;
-            double tempBrightness = l.brightness*(nx*lx+ny*ly+nz*lz);
+            if(ll == 0){
+                continue;
+            }
+            lx /=ll;
+            ly /=ll;
+            lz /=ll;
+            double tnx = nx;
+            double tny = ny;
+            double tnz = nz;
+            tnx/=nl;
+            tny/=nl;
+            tnz/=nl;
+            double tempBrightness = l.brightness*(tnx*lx+tny*ly+tnz*lz);
             tempBrightness = Math.max(0,tempBrightness);
             tempBrightness = Math.min(tempBrightness,1);
             brightness+=tempBrightness;
             if(brightness>=1){
-                return;
+                brightness = 1;
+                break;
             }
         }
+
         Color temp = g.getColor();
         Color c2 = new Color((int)(c.getRed()*brightness),(int)(c.getGreen()*brightness),(int)(c.getBlue()*brightness));
         g.setColor(c2);
