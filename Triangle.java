@@ -31,9 +31,81 @@ public class Triangle implements Drawable{
     }
 
     public void draw(Graphics g, double[][] depth){
-        if(p1.z <= 0 || p2.z <= 0 || p3.z <= 0){
-            return;
+        for(Triangle t : nearPlane(.1)){
+            t.finaldraw(g,depth);
         }
+    }
+
+    public void draw(Graphics g, double[][] depth,LightSource l){
+        for(Triangle t : nearPlane(.1)){
+            t.finaldraw(g,depth,l);
+        }
+    }
+
+    public void draw(Graphics g, double[][] depth,ArrayList<LightSource> ls){
+        for(Triangle t : nearPlane(.1)){
+            t.finaldraw(g,depth,ls);
+        }
+    }
+
+    public ArrayList<Triangle> nearPlane(double dist){
+        boolean first = p1.z >= dist;
+        boolean second = p2.z >= dist;
+        boolean third = p3.z >= dist;
+        ArrayList<Triangle> result = new ArrayList<Triangle>();
+        if(first && second && third){
+            result.add(this);
+        }
+        else if(first && second){
+            double t1 = (dist-p1.z)/(p3.z-p1.z);
+            double t2 = (dist-p2.z)/(p3.z-p2.z);
+            Point np1 = new Point(p1.x+t1*(p3.x-p1.x),p1.y+t1*(p3.y-p1.y),dist);
+            Point np2 = new Point(p2.x+t2*(p3.x-p2.x),p2.y+t2*(p3.y-p2.y),dist);
+            result.add(new Triangle(p1,p2,np1,c,twoSided));
+            result.add(new Triangle(p1,np2,np1,c,twoSided));
+        }
+        else if(first && third){
+            double t1 = (dist-p1.z)/(p2.z-p1.z);
+            double t2 = (dist-p3.z)/(p2.z-p3.z);
+            Point np1 = new Point(p1.x+t1*(p2.x-p1.x),p1.y+t1*(p2.y-p1.y),dist);
+            Point np2 = new Point(p3.x+t2*(p2.x-p3.x),p3.y+t2*(p2.y-p3.y),dist);
+            result.add(new Triangle(p1,p3,np1,c,twoSided));
+            result.add(new Triangle(p1,np2,np1,c,twoSided));
+        }
+        else if(second && third){
+            double t1 = (dist-p3.z)/(p1.z-p3.z);
+            double t2 = (dist-p2.z)/(p1.z-p2.z);
+            Point np1 = new Point(p3.x+t1*(p1.x-p3.x),p3.y+t1*(p1.y-p3.y),dist);
+            Point np2 = new Point(p2.x+t2*(p1.x-p2.x),p2.y+t2*(p1.y-p2.y),dist);
+            result.add(new Triangle(p3,p2,np1,c,twoSided));
+            result.add(new Triangle(p3,np2,np1,c,twoSided));
+        }
+        else if(first){
+            double t1 = (dist-p1.z)/(p2.z-p1.z);
+            double t2 = (dist-p1.z)/(p3.z-p1.z);
+            Point np1 = new Point(p1.x+t1*(p2.x-p1.x),p1.y+t1*(p2.y-p1.y),dist);
+            Point np2 = new Point(p1.x+t2*(p3.x-p1.x),p1.y+t2*(p3.y-p1.y),dist);
+            result.add(new Triangle(p1,np1,np2,c,twoSided));
+        }
+        else if(second){
+            double t1 = (dist-p2.z)/(p1.z-p2.z);
+            double t2 = (dist-p2.z)/(p3.z-p2.z);
+            Point np1 = new Point(p2.x+t1*(p1.x-p2.x),p2.y+t1*(p1.y-p2.y),dist);
+            Point np2 = new Point(p2.x+t2*(p3.x-p2.x),p2.y+t2*(p3.y-p2.y),dist);
+            result.add(new Triangle(p2,np1,np2,c,twoSided));
+        }
+        else if(third){
+            double t1 = (dist-p3.z)/(p2.z-p3.z);
+            double t2 = (dist-p3.z)/(p1.z-p3.z);
+            Point np1 = new Point(p3.x+t1*(p2.x-p3.x),p3.y+t1*(p2.y-p3.y),dist);
+            Point np2 = new Point(p3.x+t2*(p1.x-p3.x),p3.y+t2*(p1.y-p3.y),dist);
+            result.add(new Triangle(p3,np1,np2,c,twoSided));
+        }
+        return result;
+    }
+
+    public void finaldraw(Graphics g, double[][] depth){
+
         double ax = p2.x-p1.x;
         double bx = p3.x-p1.x;
         double ay = p2.y-p1.y;
@@ -103,10 +175,8 @@ public class Triangle implements Drawable{
         g.setColor(temp);
     }
 
-    public void draw(Graphics g, double[][] depth,LightSource l){
-        if(p1.z <= 0 || p2.z <= 0 || p3.z <= 0){
-            return;
-        }
+    public void finaldraw(Graphics g, double[][] depth,LightSource l){
+        
         double ax = p2.x-p1.x;
         double bx = p3.x-p1.x;
         double ay = p2.y-p1.y;
@@ -198,10 +268,8 @@ public class Triangle implements Drawable{
         g.setColor(temp);
     }
 
-    public void draw(Graphics g, double[][] depth,ArrayList<LightSource> ls){
-        if(p1.z <= 0 || p2.z <= 0 || p3.z <= 0){
-            return;
-        }
+    public void finaldraw(Graphics g, double[][] depth,ArrayList<LightSource> ls){
+        
         double ax = p2.x-p1.x;
         double bx = p3.x-p1.x;
         double ay = p2.y-p1.y;
